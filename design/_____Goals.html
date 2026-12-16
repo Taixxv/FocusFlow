@@ -1,0 +1,323 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FocusFlow — 目標設定 Goals</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="69ee9a78dfc2ca39===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'lavender-accent': '#E04F5F',
+        'lavender-soft': '#FFE4E6',
+        'mint-accent': '#10B981',
+        'mint-soft': '#D1FAE5',
+        'sky-accent': '#38BDF8',
+        'sky-soft': '#E0F2FE',
+        'peach-accent': '#F59E0B',
+        'peach-soft': '#FEF3C7',
+        'light-primary': '#BA1A1A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFDAD6',
+        'light-on-primary-container': '#410002',
+        'light-secondary': '#006A66',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D1FAE5',
+        'light-on-secondary-container': '#003735',
+        'light-tertiary': '#845000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEEDF',
+        'light-on-tertiary-container': '#482900',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F7',
+        'light-on-background': '#1C1A24',
+        'light-surface': '#FFF8F7',
+        'light-surface-dim': '#E8D6D4',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0EE',
+        'light-surface-container': '#FFE5E2',
+        'light-surface-container-high': '#F9D8D5',
+        'light-surface-container-highest': '#F0CBC7',
+        'light-on-surface': '#1C1A24',
+        'light-surface-variant': '#F5DDDA',
+        'light-on-surface-variant': '#484555',
+        'light-outline': '#797586',
+        'light-outline-variant': '#D7C2BF',
+        'light-inverse-surface': '#312F39',
+        'light-inverse-on-surface': '#FFF0EE',
+        'light-inverse-primary': '#FFB4AB',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Hanken Grotesk"', 'sans-serif'],
+        'headline': ['"Hanken Grotesk"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"DM Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&amp;family=DM+Sans:wght@400;500;600&amp;family=Hanken+Grotesk:wght@600;700&amp;family=Noto+Sans+TC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    body { font-family: 'DM Sans', 'Noto Sans TC', sans-serif; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background antialiased">
+  <div class="min-h-screen max-w-md mx-auto flex flex-col pb-24">
+
+    <!-- Top App Header (Shared Shell) -->
+    <header class="px-page-margin pt-5 pb-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-md bg-light-primary-container flex items-center justify-center shadow-sm">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3C7.03 3 3 7.03 3 12C3 16.97 7.03 21 12 21C16.97 21 21 16.97 21 12" stroke="#5F3BDC" stroke-width="2.2" stroke-linecap="round"></path>
+            <path d="M12 7.5V12L15 14" stroke="#5F3BDC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="18.5" cy="5.5" r="2.5" fill="#10B981"></circle>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface tracking-tight">目標設定</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Goals</span>
+        </div>
+      </div>
+      <span class="px-3 py-1 rounded-full bg-mint-soft text-light-secondary font-body text-body-sm tabular-nums">今日達成 2 / 4 項</span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-page-margin flex flex-col gap-4">
+
+      <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+        目標是給自己的溫柔參考，隨時都能依照課業與生活節奏彈性調整。
+      </p>
+
+      <!-- Goal 1: Short Video Limit -->
+      <section class="bg-light-surface-container-lowest rounded-xl p-5 shadow-[0_8px_24px_-6px_rgba(95,59,220,0.08)] flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-md bg-peach-soft flex items-center justify-center text-peach-accent">
+              <span class="material-symbols-outlined text-[20px]">play_circle</span>
+            </div>
+            <div>
+              <h2 class="font-title text-title-md text-light-on-surface">每日短影音上限</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums">目前使用 62 分鐘</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" data-goal="short" data-delta="-5" aria-label="減少 5 分鐘" class="goal-step w-8 h-8 rounded-full bg-light-surface-container-low text-light-on-surface flex items-center justify-center hover:bg-light-surface-container">
+              <span class="material-symbols-outlined text-[18px]">remove</span>
+            </button>
+            <span id="target-short" class="font-headline text-title-md text-light-primary tabular-nums min-w-[52px] text-center">45 分</span>
+            <button type="button" data-goal="short" data-delta="5" aria-label="增加 5 分鐘" class="goal-step w-8 h-8 rounded-full bg-light-surface-container-low text-light-on-surface flex items-center justify-center hover:bg-light-surface-container">
+              <span class="material-symbols-outlined text-[18px]">add</span>
+            </button>
+          </div>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden">
+          <div id="bar-short" class="h-full rounded-full bg-peach-accent transition-all duration-state-change" style="width: 100%"></div>
+        </div>
+        <p class="font-body text-body-sm text-light-tertiary">今天多滑了 17 分鐘，沒關係，覺察到就是好的開始。</p>
+      </section>
+
+      <!-- Goal 2: Daily Reading -->
+      <section class="bg-light-surface-container-lowest rounded-xl p-5 shadow-[0_8px_24px_-6px_rgba(95,59,220,0.08)] flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-md bg-mint-soft flex items-center justify-center text-mint-accent">
+              <span class="material-symbols-outlined text-[20px]">auto_stories</span>
+            </div>
+            <div>
+              <h2 class="font-title text-title-md text-light-on-surface">每日閱讀時間</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums">目前完成 32 分鐘</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" data-goal="reading" data-delta="-5" aria-label="減少 5 分鐘" class="goal-step w-8 h-8 rounded-full bg-light-surface-container-low text-light-on-surface flex items-center justify-center hover:bg-light-surface-container">
+              <span class="material-symbols-outlined text-[18px]">remove</span>
+            </button>
+            <span id="target-reading" class="font-headline text-title-md text-light-primary tabular-nums min-w-[52px] text-center">30 分</span>
+            <button type="button" data-goal="reading" data-delta="5" aria-label="增加 5 分鐘" class="goal-step w-8 h-8 rounded-full bg-light-surface-container-low text-light-on-surface flex items-center justify-center hover:bg-light-surface-container">
+              <span class="material-symbols-outlined text-[18px]">add</span>
+            </button>
+          </div>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden">
+          <div id="bar-reading" class="h-full rounded-full bg-mint-accent transition-all duration-state-change" style="width: 100%"></div>
+        </div>
+        <p class="font-body text-body-sm text-light-secondary">已達成今日目標（107%），表現很棒！</p>
+      </section>
+
+      <!-- Goal 3: Coursework Focus -->
+      <section class="bg-light-surface-container-lowest rounded-xl p-5 shadow-[0_8px_24px_-6px_rgba(95,59,220,0.08)] flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-md bg-sky-soft flex items-center justify-center text-sky-accent">
+              <span class="material-symbols-outlined text-[20px]">school</span>
+            </div>
+            <div>
+              <h2 class="font-title text-title-md text-light-on-surface">課業專注目標</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums">目前完成 85 分鐘</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" data-goal="study" data-delta="-10" aria-label="減少 10 分鐘" class="goal-step w-8 h-8 rounded-full bg-light-surface-container-low text-light-on-surface flex items-center justify-center hover:bg-light-surface-container">
+              <span class="material-symbols-outlined text-[18px]">remove</span>
+            </button>
+            <span id="target-study" class="font-headline text-title-md text-light-primary tabular-nums min-w-[52px] text-center">90 分</span>
+            <button type="button" data-goal="study" data-delta="10" aria-label="增加 10 分鐘" class="goal-step w-8 h-8 rounded-full bg-light-surface-container-low text-light-on-surface flex items-center justify-center hover:bg-light-surface-container">
+              <span class="material-symbols-outlined text-[18px]">add</span>
+            </button>
+          </div>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden">
+          <div id="bar-study" class="h-full rounded-full bg-sky-accent transition-all duration-state-change" style="width: 94%"></div>
+        </div>
+        <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums">還差 5 分鐘就能達成今日課業目標（94%）。</p>
+      </section>
+
+      <!-- Goal 4: Social & Leisure Balance -->
+      <section class="bg-light-surface-container-lowest rounded-xl p-5 shadow-[0_8px_24px_-6px_rgba(95,59,220,0.08)] flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-md bg-lavender-soft flex items-center justify-center text-lavender-accent">
+              <span class="material-symbols-outlined text-[20px]">chat_bubble</span>
+            </div>
+            <div>
+              <h2 class="font-title text-title-md text-light-on-surface">社交與休閒時間</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums">目前使用 43 分鐘</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" data-goal="social" data-delta="-5" aria-label="減少 5 分鐘" class="goal-step w-8 h-8 rounded-full bg-light-surface-container-low text-light-on-surface flex items-center justify-center hover:bg-light-surface-container">
+              <span class="material-symbols-outlined text-[18px]">remove</span>
+            </button>
+            <span id="target-social" class="font-headline text-title-md text-light-primary tabular-nums min-w-[52px] text-center">60 分</span>
+            <button type="button" data-goal="social" data-delta="5" aria-label="增加 5 分鐘" class="goal-step w-8 h-8 rounded-full bg-light-surface-container-low text-light-on-surface flex items-center justify-center hover:bg-light-surface-container">
+              <span class="material-symbols-outlined text-[18px]">add</span>
+            </button>
+          </div>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden">
+          <div id="bar-social" class="h-full rounded-full bg-lavender-accent transition-all duration-state-change" style="width: 72%"></div>
+        </div>
+        <p class="font-body text-body-sm text-light-secondary">距離每日上限還有 17 分鐘，節奏很剛好。</p>
+      </section>
+
+    </main>
+
+    <!-- Fixed Bottom Navigation Bar (Shared Shell) -->
+    <nav aria-label="主導覽列" class="fixed bottom-0 inset-x-0 z-30 bg-light-surface-bright border-t border-light-outline-variant/30 shadow-[0_-8px_24px_-6px_rgba(95,59,220,0.06)]">
+      <div class="max-w-md mx-auto grid grid-cols-5 items-center py-2 px-1">
+        <a href="../dashboard/Dashboard.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+          <span class="px-3.5 py-1 rounded-full flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]">home</span>
+          </span>
+          <span class="font-body text-body-sm">首頁</span>
+        </a>
+        <a href="../time-insights/TimeInsights.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+          <span class="px-3.5 py-1 rounded-full flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]">pie_chart</span>
+          </span>
+          <span class="font-body text-body-sm">洞察</span>
+        </a>
+        <a href="../focus-mode/FocusMode.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+          <span class="px-3.5 py-1 rounded-full flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]">timer</span>
+          </span>
+          <span class="font-body text-body-sm">專注</span>
+        </a>
+        <a href="../goals/Goals.html" aria-current="page" class="flex flex-col items-center gap-0.5 text-light-primary">
+          <span class="px-3.5 py-1 rounded-full bg-light-primary-container/70 flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">flag</span>
+          </span>
+          <span class="font-label text-body-sm font-semibold">目標</span>
+        </a>
+        <a href="../profile/MyProfile.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+          <span class="px-3.5 py-1 rounded-full flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]">person</span>
+          </span>
+          <span class="font-body text-body-sm">我的</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const state = {
+        short: { target: 45, current: 62, min: 15, max: 120 },
+        reading: { target: 30, current: 32, min: 10, max: 120 },
+        study: { target: 90, current: 85, min: 30, max: 240 },
+        social: { target: 60, current: 43, min: 15, max: 180 }
+      };
+
+      document.querySelectorAll('.goal-step').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const key = btn.dataset.goal;
+          const delta = Number(btn.dataset.delta);
+          const item = state[key];
+          item.target = Math.min(item.max, Math.max(item.min, item.target + delta));
+          document.getElementById('target-' + key).textContent = item.target + ' 分';
+          const pct = Math.min(100, Math.round((item.current / item.target) * 100));
+          document.getElementById('bar-' + key).style.width = pct + '%';
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

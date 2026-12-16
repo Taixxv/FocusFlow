@@ -1,0 +1,6 @@
+{
+  "name": "FocusFlow",
+  "description": "溫柔覺察數位時間與專注節奏的日常陪伴應用 — 螢幕使用時間分析、專注計時與生活目標追蹤。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
