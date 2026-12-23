@@ -18,6 +18,19 @@ const NAV_ITEMS: NavItem[] = [
   { id: 'profile', label: '我的', icon: User },
 ];
 
+const ZH_WEEKDAYS = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'] as const;
+const EN_WEEKDAYS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'] as const;
+
+function getFormattedToday(date = new Date()): { zhDate: string; editorialDate: string } {
+  const month = date.getMonth() + 1;
+  const day = date.getDate();
+  const weekdayIdx = date.getDay();
+  return {
+    zhDate: `${month}月${day}日 ${ZH_WEEKDAYS[weekdayIdx]}`,
+    editorialDate: `${String(month).padStart(2, '0')}.${String(day).padStart(2, '0')} ${EN_WEEKDAYS[weekdayIdx]}`,
+  };
+}
+
 interface AppShellProps {
   children: React.ReactNode;
 }
@@ -31,6 +44,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
   } = useFocusFlow();
 
   const isEditorial = state.theme === 'editorial';
+  const { zhDate, editorialDate } = getFormattedToday();
 
   const achievedCount = (Object.values(state.goals) as Array<typeof state.goals[keyof typeof state.goals]>).filter(
     (g) => {
@@ -46,8 +60,8 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
           title: isEditorial ? 'FOCUSFLOW' : 'FocusFlow',
           subtitle: `早安，${state.userName}`,
           editorialKicker: `DAILY BRIEF · 早安，${state.userName}`,
-          rightBadge: '12月2日 週三',
-          editorialRight: '12.02 WED',
+          rightBadge: zhDate,
+          editorialRight: editorialDate,
           showBell: true,
         };
       case 'insights':
@@ -55,8 +69,8 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
           title: '時間分析',
           subtitle: 'Time Insights',
           editorialKicker: 'TIME INSIGHTS',
-          rightBadge: '12月2日 週三',
-          editorialRight: '12.02 WED',
+          rightBadge: zhDate,
+          editorialRight: editorialDate,
           showBell: false,
         };
       case 'focus':
@@ -327,7 +341,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
             )}
           </div>
           <div className="flex items-center gap-3 text-[13px] tabular-nums" style={{ color: 'var(--ff-on-surface-variant)' }}>
-            <span>12月2日 週三</span>
+            <span>{zhDate}</span>
             <span aria-hidden="true">·</span>
             <span>{activeTab === 'goals' ? `今日達成 ${achievedCount} / 4 項` : `連續覺察 ${state.awarenessStreakDays} 天`}</span>
           </div>

@@ -8,16 +8,19 @@ import {
   WeeklyDayData,
 } from '../types';
 
-const STORAGE_KEY = 'focusflow_state_v1';
+const STORAGE_KEY = 'focusflow_state_v2';
+
+const jsDay = new Date().getDay();
+export const TODAY_WEEKDAY_INDEX = jsDay === 0 ? 6 : jsDay - 1;
 
 export const WEEKLY_DATA: WeeklyDayData[] = [
-  { day: '一', fullDay: '週一', hours: 4.5, studyMins: 105, shortMins: 82, socialMins: 55, readingMins: 28 },
-  { day: '二', fullDay: '週二', hours: 4.1, studyMins: 96, shortMins: 74, socialMins: 48, readingMins: 28 },
-  { day: '三', fullDay: '週三', hours: 3.7, studyMins: 85, shortMins: 62, socialMins: 43, readingMins: 32, isToday: true },
-  { day: '四', fullDay: '週四', hours: 4.0, studyMins: 92, shortMins: 68, socialMins: 50, readingMins: 30 },
-  { day: '五', fullDay: '週五', hours: 4.8, studyMins: 80, shortMins: 112, socialMins: 72, readingMins: 24 },
-  { day: '六', fullDay: '週六', hours: 3.4, studyMins: 62, shortMins: 60, socialMins: 42, readingMins: 40 },
-  { day: '日', fullDay: '週日', hours: 3.1, studyMins: 55, shortMins: 48, socialMins: 38, readingMins: 45 },
+  { day: '一', fullDay: '週一', hours: 4.5, studyMins: 105, shortMins: 82, socialMins: 55, readingMins: 28, isToday: TODAY_WEEKDAY_INDEX === 0 },
+  { day: '二', fullDay: '週二', hours: 4.1, studyMins: 96, shortMins: 74, socialMins: 48, readingMins: 28, isToday: TODAY_WEEKDAY_INDEX === 1 },
+  { day: '三', fullDay: '週三', hours: 3.7, studyMins: 85, shortMins: 62, socialMins: 43, readingMins: 32, isToday: TODAY_WEEKDAY_INDEX === 2 },
+  { day: '四', fullDay: '週四', hours: 4.0, studyMins: 92, shortMins: 68, socialMins: 50, readingMins: 30, isToday: TODAY_WEEKDAY_INDEX === 3 },
+  { day: '五', fullDay: '週五', hours: 4.8, studyMins: 80, shortMins: 112, socialMins: 72, readingMins: 24, isToday: TODAY_WEEKDAY_INDEX === 4 },
+  { day: '六', fullDay: '週六', hours: 3.4, studyMins: 62, shortMins: 60, socialMins: 42, readingMins: 40, isToday: TODAY_WEEKDAY_INDEX === 5 },
+  { day: '日', fullDay: '週日', hours: 3.1, studyMins: 55, shortMins: 48, socialMins: 38, readingMins: 45, isToday: TODAY_WEEKDAY_INDEX === 6 },
 ];
 
 export const FOUR_WEEK_TREND = [
@@ -29,8 +32,8 @@ export const FOUR_WEEK_TREND = [
 
 const DEFAULT_STATE: FocusFlowState = {
   theme: 'warm',
-  userName: '泰宇',
-  userDepartment: '台大外文系 大三',
+  userName: '同學',
+  userDepartment: '課堂試用版',
   peakFocusHours: '14:00–17:00',
   categories: {
     study: {

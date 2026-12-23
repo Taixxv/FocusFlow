@@ -11,6 +11,7 @@ import {
 import {
   formatMinutesCompact,
   formatMinutesVerbose,
+  TODAY_WEEKDAY_INDEX,
   useFocusFlow,
   WEEKLY_DATA,
 } from '../context/FocusFlowContext';
@@ -36,7 +37,7 @@ export const TimeInsightsView: React.FC = () => {
   const { state } = useFocusFlow();
   const [mode, setMode] = useState<'daily' | 'weekly'>('daily');
   const [selectedCat, setSelectedCat] = useState<CategoryId | null>(null);
-  const [selectedDayIdx, setSelectedDayIdx] = useState<number>(2); // Wednesday default
+  const [selectedDayIdx, setSelectedDayIdx] = useState<number>(TODAY_WEEKDAY_INDEX);
 
   const isEditorial = state.theme === 'editorial';
 
